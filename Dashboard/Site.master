@@ -1,0 +1,89 @@
+<%@ Master Language="VB" AutoEventWireup="true" CodeBehind="Site.master.vb" Inherits="Dashboard.Site" %>
+
+<%@ Register Src="~/UserControls/Header.ascx" TagPrefix="demo" TagName="Header" %>
+<%@ Register Src="~/UserControls/HeaderTitle.ascx" TagPrefix="demo" TagName="HeaderTitle" %>
+<%@ Register Src="~/UserControls/Navigation.ascx" TagPrefix="demo" TagName="Navigation" %>
+
+<!DOCTYPE html>
+<html class="  h-100 theme-light demo-loading-process">
+<head runat="server">
+    <title>RodFitGym</title>
+    <meta name="viewport" content="width=device-width, user-scalable=no, maximum-scale=1.0, minimum-scale=1.0" />
+    <link id="themeLink" runat="server" rel="stylesheet"
+        href="Content/light/bootstrap.min.css"
+        data-theme-light-url="Content/light/bootstrap.min.css"
+        data-theme-dark-url="Content/dark/bootstrap.min.css" />
+    <link runat="server" href="~/Content/demo-icons.css" rel="stylesheet" />
+    <link runat="server" href="~/Content/common.css" rel="stylesheet" />
+    <link href="Content/font-awesome/css/all.css" rel="stylesheet" />
+    <script src="Content/font-awesome/js/all.js"></script>
+    <link href="Content/font-awesome/css/all.min.css" rel="stylesheet" />
+    <script src="Content/font-awesome/js/all.js"></script>
+    <script src="Content/font-awesome/js/all.min.js"></script>
+    <%--    <script src="Content/Script.js"></script>--%>
+    <script type="text/javascript" src="Content/common.js" defer></script>
+    <style>
+        .fotoG {
+            background: rgba(255,255,255,1);
+            background: -moz-linear-gradient(45deg, rgba(255,255,255,1) 0%, rgba(255,255,255,1) 52%, rgba(166,122,12,1) 100%);
+            background: -webkit-gradient(left bottom, right top, color-stop(0%, rgba(255,255,255,1)), color-stop(52%, rgba(255,255,255,1)), color-stop(100%, rgba(166,122,12,1)));
+            background: -webkit-linear-gradient(45deg, rgba(255,255,255,1) 0%, rgba(255,255,255,1) 52%, rgba(166,122,12,1) 100%);
+            background: -o-linear-gradient(45deg, rgba(255,255,255,1) 0%, rgba(255,255,255,1) 52%, rgba(166,122,12,1) 100%);
+            background: -ms-linear-gradient(45deg, rgba(255,255,255,1) 0%, rgba(255,255,255,1) 52%, rgba(166,122,12,1) 100%);
+            background: linear-gradient(45deg, rgba(255,255,255,1) 0%, rgba(255,255,255,1) 52%, rgba(166,122,12,1) 100%);
+            filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#a67a0c', GradientType=1 );
+        }
+        .fotofondo {
+            background-image: url("logo.png");
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-position: center;
+        }
+    </style>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+
+<body class="h-100 fotoG">
+
+    <form id="form1" runat="server" class="h-100">
+        <div class="demo-header-separator shadow"></div>
+        <div class="d-flex h-100">
+            <div class="d-none d-lg-flex flex-shrink-0 flex-column demo-side-nav">
+                <div class="h-100 overflow-hidden demo-area-highlight">
+                    <demo:HeaderTitle runat="server" ID="HeaderTitle" />
+                    <demo:Navigation  runat="server" ID="Navigation" />
+                </div>
+            </div>
+            <div class="d-flex flex-fill flex-column demo-content">
+                <demo:Header runat="server" ID="Header" />
+
+                <div class="d-flex flex-fill overflow-auto">
+                    <div class="fotofondo  container-fluid">
+                        <asp:ContentPlaceHolder ID="mainContent" runat="server">
+                        </asp:ContentPlaceHolder>
+                    </div>
+                </div>
+
+                <div class=" ">
+                    <div class=" text-center">
+
+                        <strong>Copyright &copy;  <%: DateTime.Now.Year %></strong>, All rights reserved
+                       
+                        <dx:BootstrapHyperLink NavigateUrl="https://www.rodfitgym.com/" ID="BootstrapHyperLink2" runat="server" Target="_blank" Text="RodFitGym"></dx:BootstrapHyperLink>
+
+                        |  
+                        <dx:BootstrapHyperLink NavigateUrl="http://haztechnology.net/" ID="BootstrapHyperLink1" runat="server" Target="_blank" Text="Web Design HazTechNology"></dx:BootstrapHyperLink>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </form>
+    <div class="demo-toast-container"></div>
+
+    <script src="Content/jquery-3.2.1.min.js"></script>
+    <script src="Content/bootstrap.min.js"></script>
+
+</body>
+</html>
